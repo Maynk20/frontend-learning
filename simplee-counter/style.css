@@ -28,10 +28,27 @@ body {
   gap: 1.5rem;
 }
 
+header h1 {
+  font-size: 1.5rem;
+}
+
 .count {
   font-size: 4.5rem;
   font-weight: 700;
   line-height: 1;
+}
+
+/* Color classes toggled in script.js based on the count value */
+.count.positive {
+  color: #16a34a;
+}
+
+.count.zero {
+  color: #6b7280;
+}
+
+.count.negative {
+  color: #dc2626;
 }
 
 .controls {
