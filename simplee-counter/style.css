@@ -67,3 +67,13 @@ button {
   color: #1f2937;
   cursor: pointer;
 }
+
+button:hover {
+  background: #e5e7eb;
+}
+
+@media (max-width: 480px) {
+  .controls {
+    flex-direction: column;
+  }
+}
