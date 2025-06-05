@@ -5,8 +5,11 @@ const increaseBtn = document.getElementById('increase-btn');
 
 let count = 0;
 
-function updateColor() {
+// Update the number and swap color classes in one helper so buttons stay simple
+const updateDisplay = () => {
+  countDisplay.textContent = count;
   countDisplay.classList.remove('positive', 'negative', 'zero');
+
   if (count > 0) {
     countDisplay.classList.add('positive');
   } else if (count < 0) {
@@ -14,22 +17,19 @@ function updateColor() {
   } else {
     countDisplay.classList.add('zero');
   }
-}
+};
 
 increaseBtn.addEventListener('click', () => {
   count += 1;
-  countDisplay.textContent = count;
-  updateColor();
+  updateDisplay();
 });
 
 decreaseBtn.addEventListener('click', () => {
   count -= 1;
-  countDisplay.textContent = count;
-  updateColor();
+  updateDisplay();
 });
 
 resetBtn.addEventListener('click', () => {
   count = 0;
-  countDisplay.textContent = count;
-  updateColor();
+  updateDisplay();
 });
