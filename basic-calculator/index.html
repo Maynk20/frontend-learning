@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basic Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="calc-card">
+    <header>
+      <h1>Basic Calculator</h1>
+      <p>Enter two numbers and pick an operation.</p>
+    </header>
+
+    <section class="inputs">
+      <label for="num1">First Number</label>
+      <input type="number" id="num1" placeholder="e.g. 12">
+
+      <label for="num2">Second Number</label>
+      <input type="number" id="num2" placeholder="e.g. 4">
+    </section>
+
+    <section class="operators">
+      <button type="button" class="op-btn" data-op="+">+</button>
+      <button type="button" class="op-btn" data-op="-">−</button>
+      <button type="button" class="op-btn" data-op="*">×</button>
+      <button type="button" class="op-btn" data-op="/">÷</button>
+    </section>
+
+    <section class="output">
+      <p id="result" class="result">Result: —</p>
+      <p id="error" class="error"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
