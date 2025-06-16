@@ -4,14 +4,18 @@ const opButtons = document.querySelectorAll('.op-btn');
 const resultDisplay = document.getElementById('result');
 const errorDisplay = document.getElementById('error');
 
+const showError = (msg) => {
+  errorDisplay.textContent = msg;
+  resultDisplay.textContent = 'Result: —';
+};
+
 const calculate = (operator) => {
   const raw1 = num1Input.value.trim();
   const raw2 = num2Input.value.trim();
 
   // Check empty strings first because Number('') turns into 0
   if (raw1 === '' || raw2 === '') {
-    errorDisplay.textContent = 'Please enter both numbers.';
-    resultDisplay.textContent = 'Result: —';
+    showError('Please enter both numbers.');
     return;
   }
 
@@ -19,8 +23,13 @@ const calculate = (operator) => {
   const b = Number(raw2);
 
   if (Number.isNaN(a) || Number.isNaN(b)) {
-    errorDisplay.textContent = 'Please enter valid numbers only.';
-    resultDisplay.textContent = 'Result: —';
+    showError('Please enter valid numbers only.');
+    return;
+  }
+
+  // Stop division by zero so we don't show "Infinity" on the screen
+  if (operator === '/' && b === 0) {
+    showError('Cannot divide by zero.');
     return;
   }
 
