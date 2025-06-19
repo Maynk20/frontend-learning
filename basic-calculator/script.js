@@ -41,7 +41,9 @@ const calculate = (operator) => {
   else if (operator === '*') answer = a * b;
   else if (operator === '/') answer = a / b;
 
-  resultDisplay.textContent = `Result: ${answer}`;
+  // Clean up floating-point noise like 0.1 + 0.2 = 0.30000000000000004
+  const formatted = Number.isInteger(answer) ? answer : parseFloat(answer.toFixed(4));
+  resultDisplay.textContent = `Result: ${formatted}`;
 };
 
 opButtons.forEach((button) => {
