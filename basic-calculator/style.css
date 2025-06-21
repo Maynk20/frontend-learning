@@ -94,3 +94,9 @@ input {
   margin-top: 0.35rem;
   min-height: 1.2em;
 }
+
+@media (max-width: 480px) {
+  .calc-card {
+    padding: 1.25rem;
+  }
+}
