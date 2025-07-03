@@ -20,7 +20,12 @@ const calculateTip = () => {
 
 tipButtons.forEach((button) => {
   button.addEventListener('click', () => {
+    tipButtons.forEach((btn) => btn.classList.remove('active'));
+    button.classList.add('active');
     selectedTip = parseInt(button.dataset.tip, 10);
     calculateTip();
   });
 });
+
+billInput.addEventListener('input', calculateTip);
+peopleInput.addEventListener('input', calculateTip);
