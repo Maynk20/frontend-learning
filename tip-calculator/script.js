@@ -8,6 +8,14 @@ const errorMsg = document.getElementById('error-msg');
 let selectedTip = 15;
 
 const calculateTip = () => {
+  // Check empty string first because Number('') turns into 0
+  if (billInput.value.trim() === '') {
+    errorMsg.textContent = '';
+    tipDisplay.textContent = '₹0.00';
+    totalDisplay.textContent = '₹0.00';
+    return;
+  }
+
   const bill = parseFloat(billInput.value);
   const people = parseInt(peopleInput.value, 10);
 
